@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jover Vergara Portfolio</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #FFA500;
+            --primary-rgba: rgba(255, 165, 0, 0.1);
+            --secondary-rgba: rgba(0, 123, 255, 0.1);
+            --dark-color: #333333;
+            --medium-dark: #555555;
+            --light-bg: rgba(247, 216, 184, 0.8);
+            --gradient-bg: linear-gradient(135deg, rgba(255, 165, 0, 0.05) 0%, rgba(0, 123, 255, 0.05) 100%);
+            --card-gradient: linear-gradient(135deg, rgba(255, 165, 0, 0.03) 0%, rgba(0, 123, 255, 0.03) 100%);
+            --header-bg: rgba(255, 255, 255, 0.95);
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            background-image: var(--gradient-bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            min-height: 100vh;
+            padding-bottom: 20px;
+        }
+        
+        .site-header {
+            background-color: var(--header-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 0.75rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-title {
+            color: var(--dark-color) !important;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .header-title .highlight {
+            color: var(--primary-color);
+            font-weight: 800;
+        }
+        
+        .header-nav .btn {
+            font-weight: 600;
+            padding: 0.4rem 1.2rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .header-nav .btn-outline-warning {
+            color: var(--dark-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .header-nav .btn-outline-warning:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(255, 165, 0, 0.3);
+        }
+        
+        .profile-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            background-image: var(--card-gradient);
+            backdrop-filter: blur(10px);
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+            max-width: 45rem;
+        }
+        
+        .profile-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .profile-img {
+            width: 12rem;
+            height: 12rem;
+            object-fit: cover;
+            border: 5px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .profile-img:hover {
+            transform: scale(1.03);
+        }
+        
+        .text-warning {
+            color: var(--primary-color) !important;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary-color);
+            color: white !important;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(255, 165, 0, 0.3);
+        }
+        
+        .projects-section {
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 25px;
+            padding: 2rem;
+            margin: 2rem auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            width: 95%;
+            max-width: 1200px;
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), #007bff);
+            border-radius: 2px;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, auto);
+            gap: 25px;
+            width: 100%;
+        }
+        
+        .project-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(255, 165, 0, 0.15);
+        }
+        
+        .project-img-container {
+            height: 200px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            border-bottom: 3px solid var(--primary-rgba);
+        }
+        
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .project-card:hover .project-img {
+            transform: scale(1.05);
+        }
+        
+        .project-img-container img[src=""] {
+            display: none;
+        }
+        
+        .project-img-container img[src=""] + .img-fallback {
+            display: flex;
+        }
+        
+        .img-fallback {
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            width: 100%;
+        }
+        
+        .fallback-icon {
+            font-size: 3rem;
+            color: #adb5bd;
+            margin-bottom: 10px;
+        }
+        
+        .fallback-text {
+            position: relative;
+            z-index: 1;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: var(--medium-dark);
+        }
+        
+        .project-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        
+        .project-title {
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--dark-color);
+            font-size: 1.25rem;
+        }
+        
+        .project-text {
+            flex-grow: 1;
+            color: var(--medium-dark);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .project-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: auto;
+        }
+        
+        .project-links a {
+            color: var(--medium-dark);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .project-links a:hover {
+            color: var(--primary-color);
+            transform: scale(1.2);
+        }
+        
+        .profile-img.placeholder {
+            background: linear-gradient(45deg, #ffd166, #ffb347);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .placeholder-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .placeholder-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        .placeholder-text {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .skills-badge {
+            background-color: rgba(255, 165, 0, 0.1);
+            color: var(--dark-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin: 5px;
+            display: inline-block;
+            border: 1px solid rgba(255, 165, 0, 0.2);
+        }
+        
+        @media (max-width: 992px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(3, auto);
+            }
+            
+            .projects-section {
+                padding: 1.5rem;
+                margin: 1.5rem auto;
+                width: 98%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(6, auto);
+                gap: 20px;
+            }
+            
+            .profile-card {
+                padding: 1.5rem !important;
+                margin: 0 10px;
+            }
+            
+            .projects-section {
+                padding: 1.25rem;
+                margin: 1rem auto;
+                border-radius: 20px;
+            }
+            
+            .header-title {
+                font-size: 1.25rem;
+            }
+            
+            .header-nav .btn {
+                padding: 0.3rem 0.9rem;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .profile-img {
+                width: 10rem;
+                height: 10rem;
+            }
+            
+            .header-nav .btn {
+                padding: 0.25rem 0.75rem;
+                font-size: 0.85rem;
+            }
+            
+            .project-img-container {
+                height: 180px;
+            }
+            
+            .project-body {
+                padding: 1.25rem;
+            }
+        }
+        
+        .footer {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+            text-align: center;
+            color: var(--medium-dark);
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            width: 100%;
+        }
+
+        .contact-icon {
+            font-size: 1.2rem;
+            background-color: rgba(255, 165, 0, 0.1);
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <header class="site-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1 class="h3 fw-bold header-title">
+                    <span class="highlight">JV</span> Portfolio
+                </h1>
+                <div class="header-nav d-flex gap-3">
+                    <a href="#projects" class="btn btn-outline-warning">Projects</a>
+                    <a href="#contact" class="btn btn-outline-warning">Contact</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow-1">
+        <section class="py-4 py-md-5">
+            <div class="container">
+                <div class="d-flex justify-content-center">
+                    <div class="card profile-card text-center shadow p-4 p-md-5">
+                        <!-- <div class="rounded-circle mx-auto d-block mb-4 profile-img placeholder">
+                            <div class="placeholder-content">
+                                <img src="images/basta.jpg" alt="Nawng nako" class="project-img">
+                                <span class="placeholder-text">Jover Vergara</span>
+                            </div>
+                        </div> -->
+
+                    <div class="profile-img-container mx-auto mb-4">
+                        <img src="images/basta.jpg" alt="Jover Vergara" class="profile-img">
+                    </div>
+                        
+                        <h1 class="text-warning mb-3 fw-bold">Jover Vergara</h1>
+                        <h4 class="text-muted mb-4">Full-Stack Web Developer</h4>
+                        <p class="mb-4 px-md-4">
+                            I'm currently a 2nd-year student with a strong interest in becoming 
+                            a full-stack web developer. I work mainly with MERN stack and also
+                            have experience in PHP, SQL, Java, Python, and JavaScript. 
+                            I'm continuously improving my skills and building projects.
+                        </p>
+                        
+                        <div class="skills mb-4">
+                            <span class="skills-badge">MERN Stack</span>
+                            <span class="skills-badge">React</span>
+                            <span class="skills-badge">Node.js</span>
+                            <span class="skills-badge">JavaScript</span>
+                            <span class="skills-badge">Python</span>
+                            <span class="skills-badge">PHP</span>
+                            <span class="skills-badge">SQL</span>
+                            <span class="skills-badge">Java</span>
+                        </div>
+                        
+                        <div class="social-icons d-flex justify-content-center gap-4 mt-3">
+                            <a href="https://github.com/Noobieprogrammer69" target="_blank" class="text-dark">
+                                <i class="fab fa-github fs-5"></i>
+                            </a>
+                            <a href="https://facebook.com" target="_blank" class="text-dark">
+                                <i class="fab fa-facebook fs-5"></i>
+                            </a>
+                            <a href="https://www.youtube.com/@noobieprogrammer3102/videos" target="_blank" class="text-dark">
+                                <i class="fab fa-youtube fs-5"></i>
+                            </a>
+                            <a href="https://vercel.com/noobieprogrammer69s-projects" target="_blank" class="text-dark">
+                                <i class="fas fa-cloud fs-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-4 py-md-5">
+            <div class="container">
+                <div class="projects-section">
+                    <h2 class="text-center text-warning section-title">My Projects</h2>
+
+                    <div class="projects-grid">
+
+                        <div class="project-card">
+                            <div class="project-img-container">
+                                <img src="images/MyPersonalBlog.png" alt="My Personal Blog Project" class="project-img">
+                                <div class="img-fallback">
+                                    <div class="placeholder-content">
+                                        <i class="fas fa-blog fallback-icon"></i>
+                                        <span class="fallback-text">My Personal Blog</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-body">
+                                <h5 class="project-title text-warning">My Personal Blog</h5>
+                                <p class="project-text">
+                                    MyPersonalBlog is an interactive personal portfolio platform where visitors can view, like, and comment on my projects. It's built with React for a dynamic and responsive front-end experience, and GraphQL for efficient and flexible data fetching.
+                                </p>
+                                <div class="project-links">
+                                    <a target="_blank" rel="noopener noreferrer" href="https://github.com/Noobieprogrammer69/Better-blog">
+                                        <i class="fa-brands fa-github"></i>
+                                    </a>
+                                    <a target="_blank" rel="noopener noreferrer" href="https://mypersonal-blog.vercel.app/">
+                                        <i class="fa-solid fa-tv"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card">
+                            <div class="project-img-container">
+                                <img src="images/YourPost.png" alt="YourPost Project" class="project-img">
+                                <div class="img-fallback">
+                                    <div class="placeholder-content">
+                                        <i class="fas fa-images fallback-icon"></i>
+                                        <span class="fallback-text">YourPost</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-body">
+                                <h5 class="project-title text-warning">YourPost</h5>
+                                <p class="project-text">
+                                    YourPost is a Pinterest-inspired web application that allows users to discover, upload, and organize visual content. Built with React for a fast and responsive user interface, and Sanity as a headless CMS for managing posts and user data.
+                                </p>
+                                <div class="project-links">
+                                    <a target="_blank" rel="noopener noreferrer" href="https://github.com/Noobieprogrammer69/">
+                                        <i class="fa-brands fa-github"></i>
+                                    </a>
+                                    <a target="_blank" rel="noopener noreferrer" href="https://your-post.netlify.app/">
+                                        <i class="fa-solid fa-tv"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card">
+                            <div class="project-img-container">
+                                <img src="images/TikTokClone.png" alt="TikTok Clone Project" class="project-img">
+                                <div class="img-fallback">
+                                    <div class="placeholder-content">
+                                        <i class="fas fa-video fallback-icon"></i>
+                                        <span class="fallback-text">TikTok Clone</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-body">
+                                <h5 class="project-title text-warning">TikTok Clone</h5>
+                                <p class="project-text">
+                                    This TikTok Clone is a short-form video sharing application inspired by the core features of TikTok. Built with Next.js for optimized performance and server-side rendering, TypeScript for better type safety, and Sanity as a headless CMS.
+                                </p>
+                                <div class="project-links">
+                                    <a target="_blank" rel="noopener noreferrer" href="https://github.com/Noobieprogrammer69/TiktokClone">
+                                        <i class="fa-brands fa-github"></i>
+                                    </a>
+                                    <a target="_blank" rel="noopener noreferrer" href="https://tiktok-clone-gray.vercel.app/">
+                                        <i class="fa-solid fa-tv"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card">
+                            <div class="project-img-container">
+                                <img src="images/NewsAPI.png" alt="News API Project" class="project-img">
+                                <div class="img-fallback">
+                                    <div class="placeholder-content">
+                                        <i class="fas fa-newspaper fallback-icon"></i>
+                                        <span class="fallback-text">News API</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-body">
+                                <h5 class="project-title text-warning">News API</h5>
+                                <p class="project-text">
+                                    The News API App is a MERN-based web application that displays real-time news articles from various sources using a public News API. Built with React on the front end and Node.js with Express on the back end.
+                                </p>
+                                <div class="project-links">
+                                    <a target="_blank" rel="noopener noreferrer" href="https://github.com/Noobieprogrammer69/mongodb-news-api">
+                                        <i class="fa-brands fa-github"></i>
+                                    </a>
+                                    <a target="_blank" rel="noopener noreferrer" href="https://news-api-six.vercel.app/">
+                                        <i class="fa-solid fa-tv"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card">
+                            <div class="project-img-container">
+                                <img src="images/Ecommerce.png" alt="Ecommerce Shoe Store Project" class="project-img">
+                                <div class="img-fallback">
+                                    <div class="placeholder-content">
+                                        <i class="fas fa-shopping-cart fallback-icon"></i>
+                                        <span class="fallback-text">Ecommerce Store</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-body">
+                                <h5 class="project-title text-warning">Ecommerce Shoe Store</h5>
+                                <p class="project-text">
+                                    This E-commerce Shoe Store is a full-featured online shopping application focused on selling footwear. Built with Next.js for fast performance and optimized rendering, Sanity as a headless CMS, and Stripe for secure payment processing.
+                                </p>
+                                <div class="project-links">
+                                    <a target="_blank" rel="noopener noreferrer" href="https://github.com/Noobieprogrammer69/ecommerce-sanity-stripe">
+                                        <i class="fa-brands fa-github"></i>
+                                    </a>
+                                    <a target="_blank" rel="noopener noreferrer" href="https://ecommerce-sanity-stripe-gilt.vercel.app/">
+                                        <i class="fa-solid fa-tv"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card">
+                            <div class="project-img-container">
+                                <img src="" alt="Coming Soon Project" class="project-img">
+                                <div class="img-fallback">
+                                    <div class="placeholder-content">
+                                        <i class="fas fa-code fallback-icon"></i>
+                                        <span class="fallback-text">Coming Soon</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-body">
+                                <h5 class="project-title text-warning">Project in Progress</h5>
+                                <p class="project-text">
+                                    I'm currently working on a new project that will showcase my skills in backend development and database management. Stay tuned for more updates!
+                                </p>
+                                <div class="project-links">
+                                    <a href="#">
+                                        <i class="fa-brands fa-github"></i>
+                                    </a>
+                                    <a href="#">
+                                        <i class="fa-solid fa-tv"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-4 py-md-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6">
+                        <div class="card profile-card text-center p-4">
+                            <h3 class="text-warning mb-4">Get In Touch</h3>
+                            <p class="mb-4">
+                                Interested in collaborating or have a project in mind? 
+                                Feel free to reach out through any of my social media profiles above.
+                            </p>
+                            <div class="d-flex justify-content-center align-items-center mb-3">
+                                <div class="contact-icon text-warning">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <span class="text-dark">joververgara1@gmail.com</span>
+                            </div>
+                            <div class="d-flex justify-content-center align-items-center">
+                                <div class="contact-icon text-warning">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <span class="text-dark">+63 123456780</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 Jover Vergara. All rights reserved.</p>
+            <p class="mb-0 text-muted">Built with Bootstrap, HTML, and CSS</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

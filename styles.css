@@ -1,0 +1,37 @@
+body {
+    background-color: rgba(247, 216, 184, 0.8);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.card img {
+    object-fit: cover;
+}
+
+.card a:hover {
+    color: #FFA500 !important;
+}
+
+.text-warning {
+    color: #FFA500 !important;
+}
+
+.profile-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #ffd166, #ffb347);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.profile-placeholder i {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.profile-placeholder span {
+    font-size: 1rem;
+    font-weight: 600;
+}
